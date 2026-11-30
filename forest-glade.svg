@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="air" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe0bd"/>
+      <stop offset="0.55" stop-color="#e8e9c8"/>
+      <stop offset="1" stop-color="#a9bd96"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop offset="0" stop-color="#fff4bf" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff4bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa88c"/>
+      <stop offset="0.5" stop-color="#7e8d76"/>
+      <stop offset="1" stop-color="#5f6e5c"/>
+    </linearGradient>
+    <linearGradient id="brook" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9d0c2"/>
+      <stop offset="1" stop-color="#4f8b84"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#1b2a17" flood-opacity="0.34"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.075"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#air)"/>
+  <circle cx="430" cy="130" r="350" fill="url(#sun)" filter="url(#soft)"/>
+
+  <!-- sun shafts through the leaves -->
+  <g fill="#fff6c8" opacity="0.16">
+    <path d="M280 0 L540 0 L940 690 L650 690 Z"/>
+    <path d="M700 0 L830 0 L1110 640 L950 640 Z"/>
+    <path d="M80 0 L190 0 L500 610 L360 610 Z"/>
+  </g>
+
+  <!-- distant trees -->
+  <g fill="#718f6b" opacity="0.38">
+    <path d="M100 600 L170 210 L240 600 Z"/>
+    <path d="M300 620 L365 270 L430 620 Z"/>
+    <path d="M1210 610 L1285 230 L1360 610 Z"/>
+    <path d="M1440 620 L1510 260 L1580 620 Z"/>
+  </g>
+
+  <!-- canopy -->
+  <g fill="#3f633c" opacity="0.92">
+    <ellipse cx="150" cy="70" rx="220" ry="115"/>
+    <ellipse cx="430" cy="40" rx="260" ry="105"/>
+    <ellipse cx="800" cy="55" rx="250" ry="95"/>
+    <ellipse cx="1160" cy="45" rx="250" ry="110"/>
+    <ellipse cx="1470" cy="80" rx="210" ry="120"/>
+  </g>
+  <g fill="#587c4d" opacity="0.8">
+    <ellipse cx="280" cy="125" rx="120" ry="60"/>
+    <ellipse cx="980" cy="120" rx="140" ry="60"/>
+    <ellipse cx="1380" cy="150" rx="120" ry="55"/>
+  </g>
+
+  <!-- cedar trunks -->
+  <g fill="#5a4630">
+    <path d="M40 900 Q70 520 52 120 L126 120 Q112 520 146 900 Z"/>
+    <path d="M1500 900 Q1472 510 1490 100 L1566 100 Q1548 520 1580 900 Z"/>
+    <path d="M255 900 Q278 580 262 260 L315 260 Q300 590 330 900 Z" opacity="0.85"/>
+    <path d="M1280 900 Q1258 570 1274 250 L1328 250 Q1312 580 1344 900 Z" opacity="0.85"/>
+  </g>
+  <g stroke="#3c2d1e" stroke-opacity="0.32" stroke-width="6" fill="none">
+    <path d="M78 180 Q100 400 84 620"/>
+    <path d="M1524 160 Q1504 420 1524 650"/>
+    <path d="M286 320 Q300 520 292 720"/>
+  </g>
+
+  <!-- drifting mist -->
+  <path d="M180 560 Q520 500 820 560 T1460 540 L1460 650 L180 650 Z" fill="#f5f2da" opacity="0.28" filter="url(#soft)"/>
+
+  <!-- brook -->
+  <path d="M0 780 Q260 720 470 780 T900 770 Q1180 720 1600 790 L1600 900 L0 900 Z" fill="url(#brook)" opacity="0.78"/>
+  <g stroke="#dff3e5" stroke-opacity="0.4" stroke-width="8" fill="none">
+    <path d="M90 820 Q300 780 480 820"/>
+    <path d="M1040 830 Q1280 790 1540 830"/>
+  </g>
+
+  <!-- mossy stone pedestal where the live clock sits -->
+  <g filter="url(#shadow)">
+    <rect x="410" y="612" width="780" height="100" rx="30" fill="url(#stone)"/>
+    <path d="M410 636 Q560 604 720 626 T1190 620 L1190 652 Q980 636 780 652 T410 656 Z" fill="#91a66f" opacity="0.85"/>
+    <rect x="460" y="700" width="680" height="26" rx="12" fill="#66745d"/>
+    <g stroke="#4f5e4c" stroke-opacity="0.35" stroke-width="5" fill="none">
+      <path d="M470 674 Q700 660 940 676 T1130 668"/>
+    </g>
+  </g>
+
+  <!-- ferns and mushrooms -->
+  <g filter="url(#shadow)">
+    <g fill="#5f8a55">
+      <ellipse cx="350" cy="700" rx="18" ry="58" transform="rotate(-24 350 700)"/>
+      <ellipse cx="390" cy="712" rx="16" ry="52" transform="rotate(18 390 712)"/>
+      <ellipse cx="1245" cy="706" rx="18" ry="58" transform="rotate(26 1245 706)"/>
+      <ellipse cx="1290" cy="718" rx="16" ry="50" transform="rotate(-18 1290 718)"/>
+    </g>
+    <g fill="#d98b73">
+      <path d="M270 742 Q286 704 306 742 Z"/>
+      <rect x="284" y="738" width="14" height="34" rx="6" fill="#f0dfc4"/>
+      <path d="M1320 752 Q1336 714 1356 752 Z"/>
+      <rect x="1334" y="748" width="14" height="34" rx="6" fill="#f0dfc4"/>
+    </g>
+  </g>
+
+  <!-- fireflies and falling leaves -->
+  <g fill="#f7dc8a">
+    <circle cx="520" cy="430" r="8" opacity="0.85"/>
+    <circle cx="640" cy="360" r="5" opacity="0.7"/>
+    <circle cx="1010" cy="410" r="7" opacity="0.8"/>
+    <circle cx="1140" cy="330" r="5" opacity="0.65"/>
+    <circle cx="760" cy="500" r="6" opacity="0.75"/>
+  </g>
+  <g fill="#c89b62" opacity="0.75">
+    <ellipse cx="430" cy="470" rx="13" ry="7" transform="rotate(28 430 470)"/>
+    <ellipse cx="1080" cy="520" rx="12" ry="6" transform="rotate(-24 1080 520)"/>
+    <ellipse cx="960" cy="250" rx="11" ry="6" transform="rotate(40 960 250)"/>
+  </g>
+
+  <rect width="1600" height="900" opacity="0.30" filter="url(#grain)" pointer-events="none"/>
+</svg>

@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en" data-theme="classic" data-seconds="on" data-date="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" id="theme-color" content="#0b1019">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Flip Clock">
+  <title>Flip Clock</title>
+  <link rel="icon" href="./clock-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./clock-icon-180.png">
+  <link rel="manifest" href="./clock.webmanifest" type="application/manifest+json">
+  <style>
+    :root {
+      --bg: #0b1019;
+      --case: #171e29;
+      --case-edge: #2b3646;
+      --case-shadow: rgba(0, 0, 0, 0.45);
+      --panel: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #eef3fb;
+      --muted: #91a0b5;
+      --card-top: #f8f4ea;
+      --card-bottom: #ded8ca;
+      --ink: #151a22;
+      --seam: rgba(12, 16, 24, 0.58);
+      --accent: #f5b544;
+      --shelf-shadow: 0 0 0 0 transparent;
+      --stage-x: 0%;
+      --stage-y: 0%;
+    }
+    html[data-theme="wood"] {
+      --bg: #2a1c14;
+      --case: #5b3a26;
+      --case-edge: #805538;
+      --case-shadow: rgba(15, 8, 3, 0.50);
+      --panel: rgba(255, 240, 220, 0.08);
+      --line: rgba(255, 235, 205, 0.16);
+      --text: #f7e9d8;
+      --muted: #c4a98e;
+      --card-top: #f4e6cd;
+      --card-bottom: #d9c09b;
+      --ink: #382316;
+      --seam: rgba(45, 25, 12, 0.62);
+      --accent: #f0a94b;
+    }
+    html[data-theme="metal"] {
+      --bg: #14191f;
+      --case: #343d46;
+      --case-edge: #5d6874;
+      --case-shadow: rgba(0, 0, 0, 0.50);
+      --panel: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.14);
+      --text: #e9f1f6;
+      --muted: #96a6b5;
+      --card-top: #edf1f4;
+      --card-bottom: #cbd3da;
+      --ink: #161c22;
+      --seam: rgba(20, 26, 32, 0.50);
+      --accent: #43d6e8;
+    }
+    html[data-theme="ink"] {
+      --bg: #eef1f4;
+      --case: #ffffff;
+      --case-edge: #d6dce3;
+      --case-shadow: rgba(30, 40, 55, 0.18);
+      --panel: rgba(15, 23, 32, 0.06);
+      --line: rgba(15, 23, 32, 0.14);
+      --text: #1b232c;
+      --muted: #637182;
+      --card-top: #2a313a;
+      --card-bottom: #171d24;
+      --ink: #f1f5f8;
+      --seam: rgba(255, 255, 255, 0.16);
+      --accent: #526477;
+    }
+    /* Ghibli-inspired palettes: hand-picked colours only, no official art. */
+    html[data-theme="totoro"] {
+      --bg: #101d18;
+      --case: #20352a;
+      --case-edge: #3d5b45;
+      --case-shadow: rgba(6, 16, 10, 0.52);
+      --panel: rgba(220, 240, 220, 0.08);
+      --line: rgba(220, 240, 220, 0.16);
+      --text: #eaf4e8;
+      --muted: #a7c2a8;
+      --card-top: #f3ecd8;
+      --card-bottom: #d8cdb2;
+      --ink: #203026;
+      --seam: rgba(20, 35, 25, 0.55);
+      --accent: #8fd07a;
+    }
+    html[data-theme="spirited"] {
+      --bg: #1a1226;
+      --case: #342044;
+      --case-edge: #5b3a6b;
+      --case-shadow: rgba(10, 5, 18, 0.55);
+      --panel: rgba(255, 225, 190, 0.08);
+      --line: rgba(255, 225, 190, 0.16);
+      --text: #f8e9d2;
+      --muted: #c4a6b8;
+      --card-top: #f6e3c4;
+      --card-bottom: #d9b98f;
+      --ink: #3a2418;
+      --seam: rgba(40, 20, 15, 0.55);
+      --accent: #ffb85c;
+    }
+    html[data-theme="howl"] {
+      --bg: #12283a;
+      --case: #264765;
+      --case-edge: #4a7396;
+      --case-shadow: rgba(6, 18, 30, 0.50);
+      --panel: rgba(230, 245, 255, 0.08);
+      --line: rgba(230, 245, 255, 0.16);
+      --text: #eaf5ff;
+      --muted: #a7c4dc;
+      --card-top: #f2f6f7;
+      --card-bottom: #cfdde3;
+      --ink: #16303f;
+      --seam: rgba(20, 45, 60, 0.50);
+      --accent: #7fd1e8;
+    }
+    html[data-theme="sunlit-table"] {
+      --bg: #1b2a20;
+      --case: #2f4636;
+      --case-edge: #6d8a6b;
+      --case-shadow: rgba(8, 18, 12, 0.55);
+      --panel: rgba(245, 235, 200, 0.10);
+      --line: rgba(245, 235, 200, 0.20);
+      --text: #fff6df;
+      --muted: #cfd8bb;
+      --card-top: #fbf3dd;
+      --card-bottom: #ddd2b4;
+      --ink: #2b3a2c;
+      --seam: rgba(35, 50, 35, 0.55);
+      --accent: #f3c46a;
+      --shelf-shadow: 0 8px 0 -3px rgba(120, 86, 48, 0.86);
+    }
+    html[data-theme="sunlit-table"] body {
+      background-color: #1b2a20;
+      background-image: linear-gradient(rgba(12, 24, 16, 0.36), rgba(12, 24, 16, 0.36)), url('./sunlit-table.svg');
+      background-size: cover;
+      background-position: center 45%;
+      background-repeat: no-repeat;
+    }
+
+    /* Five more original scenes. Each one gives the clock a different home:
+       a forest pedestal, a chalet crate, a café rack, a river pier, a balcony. */
+    html[data-theme="forest-glade"] {
+      --bg: #18251a;
+      --case: #34452f;
+      --case-edge: #6f8a62;
+      --case-shadow: rgba(8, 18, 9, 0.60);
+      --panel: rgba(230, 242, 215, 0.09);
+      --line: rgba(230, 242, 215, 0.18);
+      --text: #f1f6df;
+      --muted: #b9cba7;
+      --card-top: #f4ecd5;
+      --card-bottom: #d8cdb0;
+      --ink: #26351f;
+      --seam: rgba(25, 38, 20, 0.58);
+      --accent: #e8c56c;
+      --veil: rgba(10, 22, 12, 0.34);
+      --scene: url('./forest-glade.svg');
+      --scene-pos: center 48%;
+      --shelf-shadow: 0 9px 0 -3px rgba(145, 166, 111, 0.88), 0 16px 24px -12px rgba(8, 18, 9, 0.60);
+      --stage-x: -2%;
+      --stage-y: 1%;
+    }
+    html[data-theme="mountain-hut"] {
+      --bg: #202b34;
+      --case: #5b4433;
+      --case-edge: #8da7be;
+      --case-shadow: rgba(12, 18, 24, 0.55);
+      --panel: rgba(242, 229, 215, 0.09);
+      --line: rgba(242, 229, 215, 0.18);
+      --text: #f7eee3;
+      --muted: #c1b6a8;
+      --card-top: #f4e7d0;
+      --card-bottom: #d6c1a2;
+      --ink: #3b2b20;
+      --seam: rgba(45, 30, 20, 0.55);
+      --accent: #d99b5c;
+      --veil: rgba(14, 22, 30, 0.28);
+      --scene: url('./mountain-hut.svg');
+      --scene-pos: center 52%;
+      --shelf-shadow: 0 10px 0 -3px rgba(161, 124, 85, 0.90), 0 16px 24px -12px rgba(12, 18, 24, 0.55);
+      --stage-x: 1%;
+      --stage-y: -1%;
+    }
+    html[data-theme="rainy-cafe"] {
+      --bg: #241d1a;
+      --case: #4a3a32;
+      --case-edge: #a67c52;
+      --case-shadow: rgba(10, 6, 4, 0.60);
+      --panel: rgba(247, 233, 213, 0.08);
+      --line: rgba(247, 233, 213, 0.16);
+      --text: #f7e9d5;
+      --muted: #cdb9a6;
+      --card-top: #f3e6d3;
+      --card-bottom: #d8c4ab;
+      --ink: #38281f;
+      --seam: rgba(40, 25, 18, 0.58);
+      --accent: #f0b66a;
+      --veil: rgba(18, 12, 9, 0.32);
+      --scene: url('./rainy-cafe.svg');
+      --scene-pos: center 44%;
+      --shelf-shadow: 0 12px 0 -4px rgba(125, 91, 67, 0.92), 0 18px 28px -14px rgba(10, 6, 4, 0.60);
+      --stage-x: -1%;
+      --stage-y: -2%;
+    }
+    html[data-theme="river-pier"] {
+      --bg: #17363a;
+      --case: #3c5a58;
+      --case-edge: #7fa39a;
+      --case-shadow: rgba(5, 22, 24, 0.60);
+      --panel: rgba(230, 244, 236, 0.09);
+      --line: rgba(230, 244, 236, 0.18);
+      --text: #eff8f0;
+      --muted: #b4cec4;
+      --card-top: #f1ecd8;
+      --card-bottom: #d3c9ae;
+      --ink: #223b39;
+      --seam: rgba(18, 45, 44, 0.58);
+      --accent: #f0b39a;
+      --veil: rgba(8, 28, 30, 0.30);
+      --scene: url('./river-pier.svg');
+      --scene-pos: center 56%;
+      --shelf-shadow: 0 10px 0 -3px rgba(176, 139, 96, 0.88), 0 16px 24px -12px rgba(5, 22, 24, 0.60);
+      --stage-x: 1%;
+      --stage-y: 1%;
+    }
+    html[data-theme="starlit-balcony"] {
+      --bg: #141f2c;
+      --case: #2c3c52;
+      --case-edge: #5f7d99;
+      --case-shadow: rgba(4, 10, 20, 0.62);
+      --panel: rgba(214, 232, 247, 0.09);
+      --line: rgba(214, 232, 247, 0.18);
+      --text: #eef5ff;
+      --muted: #afc0d2;
+      --card-top: #f0f2f4;
+      --card-bottom: #cdd6df;
+      --ink: #1d2b3a;
+      --seam: rgba(18, 30, 44, 0.55);
+      --accent: #f2c96a;
+      --veil: rgba(8, 14, 24, 0.32);
+      --scene: url('./starlit-balcony.svg');
+      --scene-pos: center 40%;
+      --shelf-shadow: 0 9px 0 -3px rgba(95, 125, 153, 0.92), 0 0 24px rgba(242, 201, 106, 0.30);
+      --stage-x: -2%;
+      --stage-y: 0%;
+    }
+    html[data-theme="forest-glade"] body,
+    html[data-theme="mountain-hut"] body,
+    html[data-theme="rainy-cafe"] body,
+    html[data-theme="river-pier"] body,
+    html[data-theme="starlit-balcony"] body {
+      background-color: var(--bg);
+      background-image: linear-gradient(var(--veil), var(--veil)), var(--scene);
+      background-size: cover;
+      background-position: var(--scene-pos, center 45%);
+      background-repeat: no-repeat;
+    }
+
+    /* CSS-only motion layers for the painted scenes. They sit behind the
+       clock, never take pointer events, and are hidden on the plain themes. */
+    .scene-motion {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: none;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scene-motion span {
+      position: absolute;
+      inset: -12%;
+      display: none;
+      background-repeat: repeat;
+    }
+    html[data-theme="sunlit-table"] .scene-motion,
+    html[data-theme="forest-glade"] .scene-motion,
+    html[data-theme="mountain-hut"] .scene-motion,
+    html[data-theme="rainy-cafe"] .scene-motion,
+    html[data-theme="river-pier"] .scene-motion,
+    html[data-theme="starlit-balcony"] .scene-motion { display: block; }
+
+    html[data-theme="sunlit-table"] .dust,
+    html[data-theme="forest-glade"] .fireflies,
+    html[data-theme="mountain-hut"] .steam,
+    html[data-theme="rainy-cafe"] .rain,
+    html[data-theme="river-pier"] .lanterns,
+    html[data-theme="starlit-balcony"] .stars { display: block; }
+
+    .dust {
+      background-image:
+        radial-gradient(circle, rgba(255, 244, 205, 0.62) 0 1.6px, transparent 2.6px),
+        radial-gradient(circle, rgba(255, 250, 225, 0.46) 0 1.1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 236, 176, 0.34) 0 2px, transparent 3px);
+      background-size: 132px 116px, 97px 143px, 181px 167px;
+      background-position: 8% 22%, 42% 61%, 73% 34%;
+      opacity: 0.75;
+      animation: mote-drift 28s ease-in-out infinite alternate;
+    }
+    .fireflies {
+      background-image:
+        radial-gradient(circle, rgba(221, 255, 138, 0.95) 0 2px, rgba(173, 236, 104, 0.20) 5px, transparent 9px),
+        radial-gradient(circle, rgba(255, 240, 148, 0.88) 0 1.5px, rgba(255, 226, 120, 0.18) 5px, transparent 9px);
+      background-size: 218px 176px, 163px 221px;
+      background-position: 12% 38%, 68% 64%;
+      opacity: 0.82;
+      animation: firefly-wander 21s ease-in-out infinite alternate;
+    }
+    .steam {
+      background-image:
+        radial-gradient(ellipse 18px 60px at 50% 50%, rgba(255, 250, 235, 0.30), transparent 72%),
+        radial-gradient(ellipse 14px 52px at 50% 50%, rgba(255, 250, 235, 0.24), transparent 72%),
+        radial-gradient(ellipse 16px 46px at 50% 50%, rgba(255, 250, 235, 0.22), transparent 72%);
+      background-size: 160px 220px, 180px 240px, 140px 200px;
+      background-position: 70% 62%, 78% 58%, 86% 64%;
+      background-repeat: no-repeat;
+      opacity: 0.7;
+      animation: steam-rise 8s ease-in-out infinite alternate;
+    }
+    .rain {
+      background-image: repeating-linear-gradient(102deg,
+        transparent 0 20px,
+        rgba(218, 238, 255, 0.22) 21px 22px,
+        transparent 23px 42px);
+      background-size: 260px 420px;
+      opacity: 0.55;
+      animation: rain-fall 1.5s linear infinite;
+    }
+    .lanterns {
+      background-image:
+        radial-gradient(circle, rgba(255, 210, 150, 0.92) 0 3px, rgba(255, 183, 120, 0.28) 9px, transparent 18px),
+        radial-gradient(circle, rgba(255, 224, 170, 0.86) 0 2px, rgba(255, 183, 120, 0.22) 8px, transparent 16px),
+        radial-gradient(circle, rgba(255, 198, 138, 0.80) 0 2px, rgba(255, 183, 120, 0.20) 7px, transparent 15px);
+      background-size: 360px 260px, 420px 300px, 320px 240px;
+      background-position: 14% 72%, 72% 76%, 88% 68%;
+      background-repeat: no-repeat;
+      opacity: 0.85;
+      animation: lantern-drift 26s ease-in-out infinite alternate;
+    }
+    .stars {
+      background-image:
+        radial-gradient(circle, rgba(255, 246, 214, 0.95) 0 1.4px, transparent 2.5px),
+        radial-gradient(circle, rgba(190, 222, 255, 0.80) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(255, 236, 180, 0.75) 0 1.7px, transparent 3px);
+      background-size: 146px 132px, 193px 167px, 241px 211px;
+      background-position: 14% 18%, 58% 10%, 82% 26%;
+      opacity: 0.75;
+      animation: star-twinkle 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes mote-drift {
+      from { transform: translate3d(-1.5%, 3%, 0); opacity: 0.45; }
+      to { transform: translate3d(2.5%, -4%, 0); opacity: 0.9; }
+    }
+    @keyframes firefly-wander {
+      0%, 100% { transform: translate3d(-2%, 2%, 0); opacity: 0.42; }
+      50% { transform: translate3d(3%, -5%, 0); opacity: 0.95; }
+    }
+    @keyframes steam-rise {
+      from { transform: translate3d(0, 6%, 0) scaleY(0.85); opacity: 0.25; }
+      to { transform: translate3d(2%, -8%, 0) scaleY(1.15); opacity: 0.8; }
+    }
+    @keyframes rain-fall {
+      to { background-position: -260px 420px; }
+    }
+    @keyframes lantern-drift {
+      from { transform: translate3d(-3%, 2%, 0); opacity: 0.6; }
+      to { transform: translate3d(4%, -2%, 0); opacity: 0.95; }
+    }
+    @keyframes star-twinkle {
+      from { transform: translate3d(0, 2%, 0); opacity: 0.45; }
+      to { transform: translate3d(1%, -2%, 0); opacity: 0.9; }
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2vh, 22px);
+      padding: max(16px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom));
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    /* The clock and its date move together so each scene can place them
+       slightly differently without either element leaving the viewport. */
+    .clock-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: inherit;
+      transform: translate(var(--stage-x), var(--stage-y));
+      transition: transform 260ms ease;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 11;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      pointer-events: auto;
+      transition: opacity 300ms ease, transform 120ms ease;
+    }
+    .menu-btn svg { width: 19px; height: 19px; }
+    .menu-btn:active { transform: scale(0.94); }
+    body.idle .menu-btn { opacity: 0.28; }
+    body.idle .menu-btn:hover,
+    body.idle .menu-btn:focus-visible { opacity: 1; }
+
+    .clock-case {
+      position: relative;
+      padding: clamp(8px, 1.8vw, 22px) clamp(8px, 1.6vw, 20px);
+      border: 1px solid color-mix(in srgb, var(--case-edge) 85%, #fff 15%);
+      border-radius: clamp(18px, 3vw, 34px);
+      background: var(--case);
+      background: linear-gradient(180deg,
+        color-mix(in srgb, var(--case-edge) 22%, var(--case)) 0%,
+        var(--case) 18%,
+        color-mix(in srgb, #000 10%, var(--case)) 100%);
+      box-shadow:
+        var(--shelf-shadow),
+        0 28px 60px -18px var(--case-shadow),
+        0 2px 0 rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -10px 24px rgba(0, 0, 0, 0.18);
+    }
+    .clock-case::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+    /* A little grain makes the wood case feel like a real table clock. */
+    html[data-theme="wood"] .clock-case {
+      background-image:
+        repeating-linear-gradient(90deg,
+          rgba(255, 255, 255, 0.022) 0 2px,
+          rgba(0, 0, 0, 0.030) 3px 8px),
+        linear-gradient(180deg,
+          color-mix(in srgb, var(--case-edge) 22%, var(--case)) 0%,
+          var(--case) 18%,
+          color-mix(in srgb, #000 10%, var(--case)) 100%);
+    }
+    /* The scene theme gets a warm brass edge so the clock sits in the illustration. */
+    html[data-theme="sunlit-table"] .clock-case {
+      border-color: color-mix(in srgb, var(--case-edge) 58%, #e5c17a 42%);
+      background: linear-gradient(180deg, #3b5842 0%, #2a4132 42%, #1f3226 100%);
+      box-shadow:
+        var(--shelf-shadow),
+        0 30px 55px -22px rgba(10, 20, 12, 0.72),
+        0 0 0 1px rgba(235, 200, 122, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -10px 24px rgba(0, 0, 0, 0.28);
+    }
+    html[data-theme="sunlit-table"] .clock-case::before { border-color: rgba(235, 200, 122, 0.26); }
+    html[data-theme="sunlit-table"] .date {
+      background: rgba(37, 52, 39, 0.68);
+      border-color: rgba(255, 246, 223, 0.24);
+      color: #e8efd9;
+    }
+    html[data-theme="sunlit-table"] .date strong { color: #fff8e6; }
+
+    /* Small cues so the live case feels mounted inside each new scene. */
+    html[data-theme="forest-glade"] .clock-case,
+    html[data-theme="starlit-balcony"] .clock-case {
+      outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      outline-offset: 3px;
+    }
+    html[data-theme="mountain-hut"] .clock-case {
+      border-width: 2px;
+      border-style: solid;
+      border-color: color-mix(in srgb, var(--case-edge) 70%, #fff 30%);
+    }
+    html[data-theme="rainy-cafe"] .clock-case::before {
+      border-color: rgba(255, 240, 214, 0.14);
+      background: repeating-linear-gradient(102deg,
+        transparent 0 16px,
+        rgba(255, 240, 214, 0.045) 17px 18px);
+    }
+    html[data-theme="river-pier"] .clock-case {
+      border-radius: clamp(14px, 2.4vw, 26px);
+      border-color: color-mix(in srgb, var(--case-edge) 72%, #fff 28%);
+    }
+
+    .clock {
+      --main-dh: min(42vh, 30vw, 320px);
+      --sec-scale: 1;
+      --dh: var(--main-dh);
+      --dw: calc(var(--dh) * 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 0.9vw, 14px);
+      perspective: 900px;
+    }
+    html[data-seconds="off"] .clock { --main-dh: min(52vh, 40vw, 360px); }
+    html[data-date="off"] .clock { --main-dh: min(45vh, 30vw, 340px); }
+    html[data-date="off"][data-seconds="off"] .clock { --main-dh: min(60vh, 45vw, 400px); }
+    .group { display: flex; gap: clamp(3px, 0.7vw, 10px); }
+    .group.seconds {
+      --dh: calc(var(--main-dh) * var(--sec-scale));
+      --dw: calc(var(--dh) * 0.45);
+    }
+    .sep {
+      --dot: clamp(7px, calc(var(--main-dh) * 0.09), 14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: calc(var(--dot) * 1.6);
+      width: var(--dot);
+    }
+    .sep.small {
+      --dot: clamp(5px, calc(var(--main-dh) * 0.055), 9px);
+      gap: calc(var(--dot) * 1.6);
+    }
+    .sep i {
+      width: var(--dot);
+      height: var(--dot);
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%,
+        color-mix(in srgb, var(--accent) 50%, #fff 50%) 0%,
+        var(--accent) 52%,
+        color-mix(in srgb, var(--accent) 82%, #000 18%) 100%);
+      opacity: 0.94;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.28),
+        0 0 calc(var(--dot) * 1.1) color-mix(in srgb, var(--accent) 48%, transparent);
+    }
+    .sep.pulse i { animation: blink 1s steps(1, end) infinite; }
+    @keyframes blink { 50% { opacity: 0.20; } }
+
+    .digit {
+      position: relative;
+      width: var(--dw);
+      height: var(--dh);
+      border-radius: calc(var(--dh) * 0.10);
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
+      box-shadow:
+        0 calc(var(--dh) * 0.04) calc(var(--dh) * 0.10) rgba(0, 0, 0, 0.42),
+        0 0 0 1px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+      transform-style: preserve-3d;
+    }
+    .digit::after {
+      content: "";
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      top: 50%;
+      height: clamp(2px, calc(var(--dh) * 0.014), 7px);
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: linear-gradient(180deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        var(--seam) 48%,
+        rgba(255, 255, 255, 0.16) 52%,
+        rgba(0, 0, 0, 0.28) 100%);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+      z-index: 4;
+    }
+    .half {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .half.upper {
+      top: 0;
+      border-radius: calc(var(--dh) * 0.10) calc(var(--dh) * 0.10) 0 0;
+      background: linear-gradient(180deg,
+        color-mix(in srgb, var(--card-top) 88%, #fff 12%) 0%,
+        var(--card-top) 68%,
+        color-mix(in srgb, var(--card-top) 92%, #000 8%) 100%);
+      transform-origin: bottom center;
+    }
+    .half.lower {
+      bottom: 0;
+      border-radius: 0 0 calc(var(--dh) * 0.10) calc(var(--dh) * 0.10);
+      background: linear-gradient(180deg,
+        color-mix(in srgb, var(--card-bottom) 86%, #000 14%) 0%,
+        var(--card-bottom) 32%,
+        color-mix(in srgb, var(--card-bottom) 94%, #fff 6%) 100%);
+      transform-origin: top center;
+    }
+    .half span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: var(--dh);
+      line-height: var(--dh);
+      text-align: center;
+      font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+      font-size: calc(var(--dh) * 0.72);
+      font-weight: 700;
+      font-stretch: condensed;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .half.upper span { top: 0; }
+    .half.lower span { bottom: 0; }
+    /* The two extra layers exist only during a flip. Without this they stay
+       painted over the settled halves, leaving the old digit on the bottom. */
+    .half.anim { visibility: hidden; }
+    .digit.flipping .half.anim { visibility: visible; }
+    .half.anim.upper { transform: rotateX(90deg); }
+    .half.anim.lower { transform: rotateX(0deg); }
+    .digit.flipping .half.anim.upper {
+      transform: rotateX(0deg);
+      transition: transform 180ms cubic-bezier(0.45, 0, 0.75, 0.35);
+    }
+    .digit.flipping .half.anim.lower {
+      transform: rotateX(-90deg);
+      transition: transform 180ms cubic-bezier(0.25, 0.65, 0.45, 1) 180ms;
+    }
+
+    .date {
+      display: inline-block;
+      max-width: calc(100vw - 24px);
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--panel) 88%, transparent);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.65);
+      font-size: clamp(11px, 3vw, 16px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .date strong { color: var(--text); font-weight: 600; }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: clamp(12px, 3vw, 14px);
+      padding: 8px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 10, 0.6);
+      z-index: 9;
+    }
+    .settings {
+      position: fixed;
+      z-index: 10;
+      top: max(62px, calc(env(safe-area-inset-top) + 52px));
+      right: max(12px, env(safe-area-inset-right));
+      width: min(340px, calc(100vw - 24px));
+      max-height: calc(100vh - 76px);
+      max-height: calc(100dvh - 76px);
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .settings-head h2 { margin: 0; font-size: 16px; letter-spacing: 0.04em; }
+    .settings-head button {
+      appearance: none;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .setting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+    }
+    .setting-label { font-size: 13px; color: var(--muted); }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .options .pill { font-size: 12px; padding: 6px 10px; }
+    .swatch {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: -1px;
+      background: var(--swatch, var(--accent));
+    }
+    .settings-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .settings-actions .pill { flex: 1 1 auto; text-align: center; }
+
+    /* Scene themes stay available on phones too; the panel scrolls if needed. */
+    .ghibli-theme { display: inline-flex; }
+    @media (min-width: 900px) {
+      .settings { width: 420px; }
+    }
+
+    /* Tablet portrait and larger: let the cards grow past the phone cap. */
+    @media (min-width: 600px) and (min-height: 700px) {
+      .clock { --main-dh: min(46vh, 30vw, 420px); }
+      html[data-seconds="off"] .clock { --main-dh: min(56vh, 38vw, 480px); }
+      html[data-date="off"] .clock { --main-dh: min(50vh, 33vw, 460px); }
+      html[data-date="off"][data-seconds="off"] .clock { --main-dh: min(62vh, 42vw, 540px); }
+    }
+
+    /* Desktop / table-clock mode: fill a large display without clipping. */
+    @media (min-width: 900px) and (min-height: 600px) {
+      .clock { --main-dh: min(52vh, 30vw, 520px); }
+      html[data-seconds="off"] .clock { --main-dh: min(62vh, 38vw, 600px); }
+      html[data-date="off"] .clock { --main-dh: min(56vh, 33vw, 560px); }
+      html[data-date="off"][data-seconds="off"] .clock { --main-dh: min(68vh, 44vw, 660px); }
+      .clock-case { padding: clamp(14px, 1.6vw, 28px) clamp(16px, 1.8vw, 32px); }
+      .date { font-size: clamp(13px, 1.1vw, 20px); }
+      html[data-theme="forest-glade"] { --stage-x: -3%; --stage-y: 1%; }
+      html[data-theme="mountain-hut"] { --stage-x: 3%; --stage-y: -1%; }
+      html[data-theme="rainy-cafe"] { --stage-x: -2%; --stage-y: -2%; }
+      html[data-theme="river-pier"] { --stage-x: 3%; --stage-y: 1%; }
+      html[data-theme="starlit-balcony"] { --stage-x: -2%; --stage-y: 0%; }
+    }
+
+    @media (max-height: 520px) {
+      body { gap: 8px; padding-top: max(8px, env(safe-area-inset-top)); }
+      .clock { --main-dh: min(74vh, 26.5vw, 340px); }
+      html[data-seconds="off"] .clock { --main-dh: min(82vh, 34vw, 380px); }
+      html[data-date="off"] .clock { --main-dh: min(78vh, 30vw, 360px); }
+      html[data-date="off"][data-seconds="off"] .clock { --main-dh: min(86vh, 39vw, 420px); }
+      .clock-case { padding: 9px 12px; }
+      .date { font-size: 11px; padding: 4px 10px; }
+    }
+    /* Extra breathing room on the narrowest phones (320-360px). */
+    @media (max-width: 360px) {
+      body { padding-left: 8px; padding-right: 8px; }
+      .clock-case { padding: 7px 8px; border-radius: 16px; }
+      .clock-case::before { inset: 5px; }
+      .clock { gap: 3px; }
+      .group { gap: 2px; }
+      .date { font-size: 10px; letter-spacing: 0.06em; padding: 4px 10px; }
+      .settings { width: calc(100vw - 16px); padding: 12px; }
+      html[data-theme="forest-glade"],
+      html[data-theme="starlit-balcony"] { --stage-x: 0%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .digit.flipping .half.anim.upper,
+      .digit.flipping .half.anim.lower { transition-duration: 1ms; transition-delay: 0ms; }
+      .sep.pulse i { animation: none; }
+      .scene-motion { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene-motion" aria-hidden="true">
+    <span class="dust"></span>
+    <span class="fireflies"></span>
+    <span class="steam"></span>
+    <span class="rain"></span>
+    <span class="lanterns"></span>
+    <span class="stars"></span>
+  </div>
+
+  <div class="topbar">
+    <button type="button" class="menu-btn" id="settings-open" aria-expanded="false" aria-controls="settings" aria-label="Open clock settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9.1a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9.1a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="clock-stage">
+    <div class="clock-case">
+      <main class="clock" id="clock" role="timer" aria-label="Current time"></main>
+    </div>
+    <p class="date" id="date"></p>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="settings" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="settings-head">
+      <h2 id="settings-title">Clock settings</h2>
+      <button type="button" id="settings-close" aria-label="Close settings">✕</button>
+    </div>
+    <div class="setting">
+      <span class="setting-label">Time format</span>
+      <span class="options">
+        <button type="button" class="pill" data-hour="24">24 hour</button>
+        <button type="button" class="pill" data-hour="12">12 hour</button>
+      </span>
+    </div>
+    <div class="setting">
+      <span class="setting-label">Seconds</span>
+      <span class="options">
+        <button type="button" class="pill" id="seconds" aria-pressed="true">On</button>
+      </span>
+    </div>
+    <div class="setting">
+      <span class="setting-label">Date</span>
+      <span class="options">
+        <button type="button" class="pill" id="date-toggle" aria-pressed="true">On</button>
+      </span>
+    </div>
+    <div class="setting">
+      <span class="setting-label">Clock style</span>
+      <span class="options">
+        <button type="button" class="pill" data-theme="classic"><span class="swatch" style="--swatch:#f8f4ea" aria-hidden="true"></span>Classic</button>
+        <button type="button" class="pill" data-theme="wood"><span class="swatch" style="--swatch:#d9c09b" aria-hidden="true"></span>Wood</button>
+        <button type="button" class="pill" data-theme="metal"><span class="swatch" style="--swatch:#cbd3da" aria-hidden="true"></span>Steel</button>
+        <button type="button" class="pill" data-theme="ink"><span class="swatch" style="--swatch:#2a313a" aria-hidden="true"></span>Ink</button>
+        <button type="button" class="pill ghibli-theme" data-theme="totoro"><span class="swatch" style="--swatch:#8fd07a" aria-hidden="true"></span>Totoro</button>
+        <button type="button" class="pill ghibli-theme" data-theme="spirited"><span class="swatch" style="--swatch:#ffb85c" aria-hidden="true"></span>Spirited</button>
+        <button type="button" class="pill ghibli-theme" data-theme="howl"><span class="swatch" style="--swatch:#7fd1e8" aria-hidden="true"></span>Howl</button>
+        <button type="button" class="pill ghibli-theme" data-theme="sunlit-table"><span class="swatch" style="--swatch:#f3c46a" aria-hidden="true"></span>Sunlit Table</button>
+        <button type="button" class="pill ghibli-theme" data-theme="forest-glade"><span class="swatch" style="--swatch:#e8c56c" aria-hidden="true"></span>Forest Glade</button>
+        <button type="button" class="pill ghibli-theme" data-theme="mountain-hut"><span class="swatch" style="--swatch:#d99b5c" aria-hidden="true"></span>Mountain Hut</button>
+        <button type="button" class="pill ghibli-theme" data-theme="rainy-cafe"><span class="swatch" style="--swatch:#f0b66a" aria-hidden="true"></span>Rainy Café</button>
+        <button type="button" class="pill ghibli-theme" data-theme="river-pier"><span class="swatch" style="--swatch:#f0b39a" aria-hidden="true"></span>River Pier</button>
+        <button type="button" class="pill ghibli-theme" data-theme="starlit-balcony"><span class="swatch" style="--swatch:#f2c96a" aria-hidden="true"></span>Starlit Balcony</button>
+      </span>
+    </div>
+    <div class="setting">
+      <span class="setting-label">Keep screen on</span>
+      <span class="options">
+        <button type="button" class="pill" id="awake" aria-pressed="true">On</button>
+      </span>
+    </div>
+    <div class="settings-actions">
+      <button type="button" class="pill" id="full" title="Toggle full screen">Full screen</button>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'flipclock.settings';
+      var themes = [
+        'classic', 'wood', 'metal', 'ink',
+        'totoro', 'spirited', 'howl', 'sunlit-table',
+        'forest-glade', 'mountain-hut', 'rainy-cafe', 'river-pier', 'starlit-balcony'
+      ];
+      var themeColors = {
+        classic: '#0b1019',
+        wood: '#2a1c14',
+        metal: '#14191f',
+        ink: '#eef1f4',
+        totoro: '#101d18',
+        spirited: '#1a1226',
+        howl: '#12283a',
+        'sunlit-table': '#1b2a20',
+        'forest-glade': '#18251a',
+        'mountain-hut': '#202b34',
+        'rainy-cafe': '#241d1a',
+        'river-pier': '#17363a',
+        'starlit-balcony': '#141f2c'
+      };
+      var defaults = { hour12: false, seconds: true, date: true, theme: 'classic', wakeLock: true };
+      var state = defaults;
+      try {
+        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        var savedTheme = saved.theme === 'ghibli' ? 'sunlit-table' : saved.theme;
+        var oldTheme = savedTheme === 'light' ? 'ink'
+          : saved.accent === 'cyan' ? 'metal'
+          : saved.accent === 'rose' ? 'wood'
+          : 'classic';
+        state = {
+          hour12: saved.hour12 === true,
+          seconds: saved.seconds !== false,
+          date: saved.date !== false,
+          theme: themes.indexOf(savedTheme) >= 0 ? savedTheme : oldTheme,
+          wakeLock: saved.wakeLock !== false
+        };
+      } catch (e) { /* storage blocked: use defaults */ }
+
+      var clock = document.getElementById('clock');
+      var dateLine = document.getElementById('date');
+      var settings = document.getElementById('settings');
+      var scrim = document.getElementById('scrim');
+      var settingsOpen = document.getElementById('settings-open');
+      var settingsClose = document.getElementById('settings-close');
+      var hourOptions = document.querySelectorAll('[data-hour]');
+      var themeOptions = document.querySelectorAll('[data-theme]');
+      var themeColor = document.getElementById('theme-color');
+      var secBtn = document.getElementById('seconds');
+      var dateBtn = document.getElementById('date-toggle');
+      var awakeBtn = document.getElementById('awake');
+      var fullBtn = document.getElementById('full');
+      var digits = [];
+      var groups = [];
+      var separators = [];
+      var lastDateLabel = '';
+
+      function half(cls) {
+        var el = document.createElement('div');
+        el.className = 'half ' + cls;
+        var span = document.createElement('span');
+        el.appendChild(span);
+        return el;
+      }
+
+      function makeDigit() {
+        var el = document.createElement('div');
+        el.className = 'digit';
+        el.setAttribute('data-current', '');
+        el.appendChild(half('upper'));
+        el.appendChild(half('lower'));
+        el.appendChild(half('upper anim'));
+        el.appendChild(half('lower anim'));
+        digits.push(el);
+        return el;
+      }
+
+      function makeGroup(kind) {
+        var group = document.createElement('div');
+        group.className = 'group' + (kind ? ' ' + kind : '');
+        group.appendChild(makeDigit());
+        group.appendChild(makeDigit());
+        clock.appendChild(group);
+        groups.push(group);
+      }
+
+      function makeSeparator(pulse, small) {
+        var sep = document.createElement('div');
+        sep.className = 'sep' + (pulse ? ' pulse' : '') + (small ? ' small' : '');
+        sep.appendChild(document.createElement('i'));
+        sep.appendChild(document.createElement('i'));
+        clock.appendChild(sep);
+        separators.push(sep);
+      }
+
+      function setDigit(el, value, animate) {
+        var old = el.getAttribute('data-current');
+        if (old === value) return;
+        var top = el.querySelector('.upper:not(.anim) span');
+        var bottom = el.querySelector('.lower:not(.anim) span');
+        if (window.clearTimeout) clearTimeout(el._flipTimer);
+        if (animate && old && old !== ' ') {
+          top.textContent = old;
+          bottom.textContent = value;
+          el.querySelector('.upper.anim span').textContent = value;
+          el.querySelector('.lower.anim span').textContent = old;
+          el.classList.remove('flipping');
+          void el.offsetWidth;
+          el.classList.add('flipping');
+          el._flipTimer = setTimeout(function () {
+            top.textContent = value;
+            el.classList.remove('flipping');
+            el.setAttribute('data-current', value);
+          }, 400);
+        } else {
+          el.classList.remove('flipping');
+          top.textContent = value;
+          bottom.textContent = value;
+          el.setAttribute('data-current', value);
+        }
+      }
+
+      function render(now, animate) {
+        var hours = now.getHours();
+        if (state.hour12) hours = hours % 12 || 12;
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        var values = [pad(hours), pad(now.getMinutes()), pad(now.getSeconds())];
+        var index = 0;
+        for (var g = 0; g < 3; g++) {
+          for (var d = 0; d < 2; d++) {
+            setDigit(digits[index++], values[g].charAt(d), animate);
+          }
+        }
+        var label = now.toLocaleDateString(undefined, {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        if (label !== lastDateLabel) {
+          lastDateLabel = label;
+          var strong = document.createElement('strong');
+          strong.textContent = label;
+          dateLine.textContent = '';
+          dateLine.appendChild(strong);
+        }
+        clock.setAttribute('aria-label', 'Current time ' + values.join(':'));
+      }
+
+      function tick() {
+        render(new Date(), true);
+        setTimeout(tick, 1000 - (Date.now() % 1000) + 25);
+      }
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+      }
+
+      function markOptions(options, attribute, current) {
+        for (var i = 0; i < options.length; i++) {
+          var active = options[i].getAttribute(attribute) === current;
+          options[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      }
+
+      function applySettings() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('data-seconds', state.seconds ? 'on' : 'off');
+        document.documentElement.setAttribute('data-date', state.date ? 'on' : 'off');
+        if (themeColor) themeColor.setAttribute('content', themeColors[state.theme]);
+        markOptions(hourOptions, 'data-hour', state.hour12 ? '12' : '24');
+        markOptions(themeOptions, 'data-theme', state.theme);
+        secBtn.textContent = state.seconds ? 'On' : 'Off';
+        secBtn.setAttribute('aria-pressed', state.seconds ? 'true' : 'false');
+        dateBtn.textContent = state.date ? 'On' : 'Off';
+        dateBtn.setAttribute('aria-pressed', state.date ? 'true' : 'false');
+        dateLine.hidden = !state.date;
+        updateAwake();
+        groups[2].hidden = !state.seconds;
+        separators[1].hidden = !state.seconds;
+        if (!state.seconds) {
+          for (var i = 4; i < 6; i++) setDigit(digits[i], ' ', false);
+        }
+        render(new Date(), false);
+      }
+
+      for (var hi = 0; hi < hourOptions.length; hi++) {
+        hourOptions[hi].addEventListener('click', function () {
+          state.hour12 = this.getAttribute('data-hour') === '12';
+          save(); applySettings();
+        });
+      }
+      for (var ti = 0; ti < themeOptions.length; ti++) {
+        themeOptions[ti].addEventListener('click', function () {
+          state.theme = this.getAttribute('data-theme');
+          save(); applySettings();
+        });
+      }
+      secBtn.addEventListener('click', function () {
+        state.seconds = !state.seconds; save(); applySettings();
+      });
+      dateBtn.addEventListener('click', function () {
+        state.date = !state.date; save(); applySettings();
+      });
+      function fullscreenElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement;
+      }
+
+      function updateFullButton() {
+        if (!document.documentElement.requestFullscreen &&
+            !document.documentElement.webkitRequestFullscreen) {
+          fullBtn.hidden = true;
+          return;
+        }
+        fullBtn.textContent = fullscreenElement() ? 'Exit full screen' : 'Full screen';
+      }
+
+      fullBtn.addEventListener('click', function () {
+        if (fullscreenElement()) {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } else if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen();
+        } else if (document.documentElement.webkitRequestFullscreen) {
+          document.documentElement.webkitRequestFullscreen();
+        }
+      });
+      document.addEventListener('fullscreenchange', updateFullButton);
+      document.addEventListener('webkitfullscreenchange', updateFullButton);
+      updateFullButton();
+
+      function openSettings() {
+        settings.hidden = false;
+        scrim.hidden = false;
+        settingsOpen.setAttribute('aria-expanded', 'true');
+        settingsOpen.setAttribute('aria-label', 'Close clock settings');
+        document.body.classList.remove('idle');
+        var first = settings.querySelector('button');
+        if (first) first.focus();
+      }
+
+      function closeSettings() {
+        settings.hidden = true;
+        scrim.hidden = true;
+        settingsOpen.setAttribute('aria-expanded', 'false');
+        settingsOpen.setAttribute('aria-label', 'Open clock settings');
+        settingsOpen.focus();
+        wake();
+      }
+
+      settingsOpen.addEventListener('click', function () {
+        if (settings.hidden) openSettings(); else closeSettings();
+      });
+      settingsClose.addEventListener('click', closeSettings);
+      scrim.addEventListener('click', closeSettings);
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !settings.hidden) closeSettings();
+      });
+
+      // Screen Wake Lock stops the display dimming while the clock is in the
+      // foreground. Browsers drop the lock when a tab is hidden, so ask for it
+      // again every time this page becomes visible.
+      var screenLock = null;
+
+      function updateAwake() {
+        awakeBtn.textContent = state.wakeLock ? 'On' : 'Off';
+        awakeBtn.setAttribute('aria-pressed', state.wakeLock ? 'true' : 'false');
+        awakeBtn.title = state.wakeLock
+          ? 'Keep the screen on while the clock is open'
+          : 'Let the screen lock normally';
+      }
+
+      function releaseScreenLock() {
+        var lock = screenLock;
+        screenLock = null;
+        if (lock) {
+          try { lock.release(); } catch (e) { /* already released */ }
+        }
+      }
+
+      function acquireScreenLock() {
+        if (!state.wakeLock || screenLock || document.visibilityState !== 'visible') return;
+        if (!navigator.wakeLock || !navigator.wakeLock.request) {
+          awakeBtn.title = 'This browser cannot keep the screen awake';
+          return;
+        }
+        navigator.wakeLock.request('screen').then(function (lock) {
+          screenLock = lock;
+          lock.addEventListener('release', function () {
+            if (screenLock === lock) screenLock = null;
+          });
+        }).catch(function () { /* denied or unsupported: the clock still ticks */ });
+      }
+
+      function syncScreenLock() {
+        updateAwake();
+        if (state.wakeLock) acquireScreenLock(); else releaseScreenLock();
+      }
+
+      awakeBtn.addEventListener('click', function () {
+        state.wakeLock = !state.wakeLock;
+        save();
+        syncScreenLock();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') acquireScreenLock();
+        else releaseScreenLock();
+      });
+      window.addEventListener('pagehide', releaseScreenLock);
+
+      var idleTimer;
+      function wake() {
+        document.body.classList.remove('idle');
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(function () {
+          if (settings.hidden) document.body.classList.add('idle');
+        }, 8000);
+      }
+      ['pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach(function (type) {
+        window.addEventListener(type, wake, { passive: true });
+      });
+      wake();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./clock-sw.js', { scope: './' })
+          .catch(function () { /* plain HTTP or unsupported: clock still works */ });
+      }
+
+      makeGroup('main');
+      makeSeparator(false);
+      makeGroup('main');
+      makeSeparator(true, true);
+      makeGroup('seconds');
+      applySettings();
+      syncScreenLock();
+      tick();
+    })();
+  </script>
+</body>
+</html>

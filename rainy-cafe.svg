@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5c4a3f"/>
+      <stop offset="1" stop-color="#392b25"/>
+    </linearGradient>
+    <linearGradient id="outside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f5f70"/>
+      <stop offset="0.7" stop-color="#71919a"/>
+      <stop offset="1" stop-color="#d9c9b8"/>
+    </linearGradient>
+    <radialGradient id="lamp">
+      <stop offset="0" stop-color="#ffd79a" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#ffd79a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1d120d" flood-opacity="0.38"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="13" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.075"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#room)"/>
+
+  <!-- fogged window -->
+  <g filter="url(#shadow)">
+    <rect x="150" y="110" width="1300" height="500" rx="24" fill="#eadcc3"/>
+    <rect x="174" y="134" width="1252" height="452" rx="16" fill="url(#outside)"/>
+    <g stroke="#eaddc7" stroke-width="18" fill="none">
+      <path d="M800 134 V586"/>
+      <path d="M174 360 H1426"/>
+    </g>
+    <rect x="136" y="590" width="1328" height="22" rx="9" fill="#c7ab87"/>
+  </g>
+  <g stroke="#f4ead8" stroke-opacity="0.34" stroke-width="5" stroke-linecap="round">
+    <path d="M250 170 L225 290"/>
+    <path d="M420 160 L390 300"/>
+    <path d="M620 180 L592 310"/>
+    <path d="M980 150 L950 285"/>
+    <path d="M1200 170 L1170 300"/>
+    <path d="M1360 160 L1330 290"/>
+    <path d="M300 400 L275 520"/>
+    <path d="M1080 410 L1055 530"/>
+  </g>
+  <circle cx="470" cy="240" r="150" fill="url(#lamp)" filter="url(#soft)"/>
+  <circle cx="1150" cy="230" r="150" fill="url(#lamp)" filter="url(#soft)"/>
+
+  <!-- wrought-iron rack and hooks above the live clock -->
+  <g filter="url(#shadow)">
+    <path d="M360 170 Q800 100 1240 170" fill="none" stroke="#2b2320" stroke-width="16" stroke-linecap="round"/>
+    <g stroke="#2b2320" stroke-width="10" fill="none" stroke-linecap="round">
+      <path d="M660 140 V210 Q660 236 686 236"/>
+      <path d="M940 140 V210 Q940 236 914 236"/>
+    </g>
+    <g fill="#d9a86b">
+      <circle cx="690" cy="236" r="10"/>
+      <circle cx="910" cy="236" r="10"/>
+    </g>
+  </g>
+
+  <!-- shelves with sketchbooks -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="640" width="360" height="20" rx="8" fill="#7d5b43"/>
+    <rect x="90" y="576" width="64" height="64" rx="5" fill="#9d7fae" transform="rotate(-4 122 608)"/>
+    <rect x="160" y="580" width="66" height="60" rx="5" fill="#d9a05f"/>
+    <rect x="232" y="574" width="64" height="66" rx="5" fill="#7f9f86" transform="rotate(3 264 607)"/>
+    <g stroke="#fff6e2" stroke-opacity="0.45" stroke-width="4">
+      <path d="M104 600 H144"/>
+      <path d="M174 604 H212"/>
+      <path d="M246 600 H284"/>
+    </g>
+  </g>
+
+  <!-- mug and saucer -->
+  <g filter="url(#shadow)">
+    <ellipse cx="1140" cy="762" rx="110" ry="22" fill="#d8c6ad"/>
+    <path d="M1084 664 Q1140 650 1196 664 L1182 744 Q1140 758 1098 744 Z" fill="#f3eadb"/>
+    <path d="M1196 682 Q1244 676 1240 710 Q1236 734 1188 728" fill="none" stroke="#f3eadb" stroke-width="15" stroke-linecap="round"/>
+    <ellipse cx="1140" cy="666" rx="55" ry="12" fill="#b47d55"/>
+  </g>
+  <g stroke="#fff4e2" stroke-opacity="0.6" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M1120 638 Q1104 610 1122 584"/>
+    <path d="M1148 636 Q1164 608 1146 580"/>
+  </g>
+
+  <!-- cat curled on a cushion -->
+  <g filter="url(#shadow)">
+    <ellipse cx="380" cy="790" rx="150" ry="54" fill="#8c6a72"/>
+    <ellipse cx="390" cy="754" rx="118" ry="58" fill="#e0a56b"/>
+    <circle cx="492" cy="748" r="48" fill="#edb87c"/>
+    <path d="M458 716 L466 682 L490 712 Z" fill="#edb87c"/>
+    <path d="M506 712 L528 684 L532 720 Z" fill="#edb87c"/>
+    <g stroke="#7a4a2c" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M474 752 Q484 762 494 752"/>
+      <path d="M508 750 Q518 760 528 750"/>
+    </g>
+  </g>
+
+  <rect width="1600" height="900" opacity="0.30" filter="url(#grain)" pointer-events="none"/>
+</svg>

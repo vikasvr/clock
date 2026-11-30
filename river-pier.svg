@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa8a8"/>
+      <stop offset="0.58" stop-color="#e8c6a8"/>
+      <stop offset="1" stop-color="#f4e1c1"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ba7a1"/>
+      <stop offset="1" stop-color="#2b5d5e"/>
+    </linearGradient>
+    <linearGradient id="plank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a7652"/>
+      <stop offset="1" stop-color="#664932"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow">
+      <stop offset="0" stop-color="#f3c49a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#f3c49a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#102c2d" flood-opacity="0.32"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.075"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1250" cy="220" r="70" fill="#fff1c8" opacity="0.85"/>
+
+  <!-- distant hills -->
+  <path d="M0 500 Q260 380 520 490 T1060 480 Q1340 390 1600 500 L1600 640 L0 640 Z" fill="#668c78" opacity="0.72"/>
+  <path d="M0 560 Q340 460 700 550 T1600 540 L1600 660 L0 660 Z" fill="#4e7468" opacity="0.68"/>
+
+  <!-- river -->
+  <path d="M0 620 Q400 590 800 626 T1600 610 L1600 900 L0 900 Z" fill="url(#river)"/>
+  <g stroke="#d8eee0" stroke-opacity="0.28" stroke-width="8" fill="none">
+    <path d="M60 700 Q300 672 520 704"/>
+    <path d="M1060 690 Q1320 664 1560 700"/>
+    <path d="M220 820 Q480 790 720 822"/>
+  </g>
+
+  <!-- willow branches -->
+  <g stroke="#6f9464" stroke-width="10" fill="none" stroke-linecap="round">
+    <path d="M60 0 Q160 220 120 520"/>
+    <path d="M1540 0 Q1450 230 1490 520"/>
+  </g>
+  <g fill="#8fb47a" opacity="0.85">
+    <ellipse cx="112" cy="240" rx="16" ry="48" transform="rotate(12 112 240)"/>
+    <ellipse cx="142" cy="360" rx="14" ry="44" transform="rotate(-14 142 360)"/>
+    <ellipse cx="1500" cy="260" rx="16" ry="48" transform="rotate(-14 1500 260)"/>
+    <ellipse cx="1474" cy="380" rx="14" ry="44" transform="rotate(14 1474 380)"/>
+  </g>
+
+  <!-- low wooden pier under the live clock -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="610" width="840" height="112" rx="14" fill="url(#plank)"/>
+    <g stroke="#4d3727" stroke-opacity="0.42" stroke-width="7">
+      <path d="M380 646 H1220"/>
+      <path d="M380 684 H1220"/>
+      <path d="M560 610 V722"/>
+      <path d="M800 610 V722"/>
+      <path d="M1040 610 V722"/>
+    </g>
+    <rect x="370" y="596" width="860" height="20" rx="8" fill="#b08b60"/>
+    <g fill="#5a402d">
+      <rect x="398" y="706" width="22" height="120" rx="8"/>
+      <rect x="1180" y="706" width="22" height="120" rx="8"/>
+    </g>
+  </g>
+
+  <!-- floating paper lanterns -->
+  <g filter="url(#shadow)">
+    <g fill="#e8b7a6">
+      <path d="M230 720 Q270 686 310 720 Q270 766 230 720 Z"/>
+      <path d="M1320 742 Q1360 708 1400 742 Q1360 788 1320 742 Z"/>
+    </g>
+    <g stroke="#a76f63" stroke-width="4" fill="none">
+      <path d="M236 722 H304"/>
+      <path d="M1326 744 H1394"/>
+    </g>
+  </g>
+  <circle cx="270" cy="720" r="90" fill="url(#lanternGlow)" filter="url(#soft)"/>
+  <circle cx="1360" cy="742" r="90" fill="url(#lanternGlow)" filter="url(#soft)"/>
+
+  <!-- koi silhouettes -->
+  <g fill="#2f6b66" opacity="0.55">
+    <path d="M540 790 Q590 760 640 790 Q590 820 540 790 Z"/>
+    <path d="M640 790 L680 770 L670 810 Z"/>
+    <path d="M980 820 Q1020 796 1060 820 Q1020 844 980 820 Z"/>
+    <path d="M1060 820 L1092 804 L1084 836 Z"/>
+  </g>
+
+  <!-- evening mist -->
+  <path d="M0 580 Q380 540 760 580 T1600 570 L1600 640 L0 640 Z" fill="#f4e1c1" opacity="0.20" filter="url(#soft)"/>
+
+  <rect width="1600" height="900" opacity="0.28" filter="url(#grain)" pointer-events="none"/>
+</svg>

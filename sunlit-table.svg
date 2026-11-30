@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dce9d2"/>
+      <stop offset="0.6" stop-color="#e9e6cf"/>
+      <stop offset="1" stop-color="#d8c9a8"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe3ea"/>
+      <stop offset="0.55" stop-color="#dff1e2"/>
+      <stop offset="1" stop-color="#f8e8b8"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9764a"/>
+      <stop offset="0.16" stop-color="#8f6039"/>
+      <stop offset="1" stop-color="#6d4529"/>
+    </linearGradient>
+    <linearGradient id="mat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7df" stop-opacity="0.68"/>
+      <stop offset="1" stop-color="#e7ddbd" stop-opacity="0.46"/>
+    </linearGradient>
+    <linearGradient id="tableEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d7a16b"/>
+      <stop offset="1" stop-color="#8f6039"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop offset="0" stop-color="#fff2b8" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff2b8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2b1a0c" flood-opacity="0.28"/>
+    </filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.08"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- wall and warm light -->
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <circle cx="470" cy="250" r="360" fill="url(#sun)" filter="url(#soft)"/>
+
+  <!-- window -->
+  <g filter="url(#shadow)">
+    <rect x="120" y="90" width="520" height="430" rx="26" fill="#f7f1df"/>
+    <rect x="142" y="112" width="476" height="386" rx="16" fill="url(#sky)"/>
+    <circle cx="520" cy="200" r="46" fill="#fff4c9" opacity="0.9"/>
+    <path d="M142 390 Q250 300 350 370 T618 340 V498 H142 Z" fill="#9fc79c" opacity="0.65"/>
+    <path d="M142 430 Q270 350 390 415 T618 390 V498 H142 Z" fill="#6f9f76" opacity="0.75"/>
+    <rect x="370" y="112" width="18" height="386" fill="#f7f1df"/>
+    <rect x="142" y="290" width="476" height="18" fill="#f7f1df"/>
+    <rect x="108" y="500" width="544" height="22" rx="8" fill="#e6d9bd"/>
+  </g>
+
+  <!-- sunlight spill on the wall -->
+  <path d="M170 510 L690 510 L980 690 L430 690 Z" fill="#fff0b0" opacity="0.20" filter="url(#soft)"/>
+
+  <!-- table -->
+  <rect x="0" y="600" width="1600" height="300" fill="url(#table)"/>
+  <rect x="0" y="600" width="1600" height="18" fill="url(#tableEdge)"/>
+  <rect x="0" y="618" width="1600" height="3" fill="#f0c68d" opacity="0.22"/>
+  <g stroke="#5c381f" stroke-opacity="0.22" stroke-width="5" fill="none">
+    <path d="M0 650 Q400 638 800 652 T1600 646"/>
+    <path d="M0 730 Q360 716 760 732 T1600 724"/>
+    <path d="M0 820 Q420 806 860 824 T1600 814"/>
+    <path d="M180 610 Q205 720 170 900"/>
+    <path d="M1280 610 Q1250 760 1300 900"/>
+  </g>
+
+  <!-- empty mat where the live flip clock sits -->
+  <rect x="470" y="235" width="790" height="470" rx="64" fill="url(#mat)" stroke="#fff8e6" stroke-opacity="0.42" stroke-width="5" filter="url(#shadow)"/>
+  <rect x="498" y="263" width="734" height="414" rx="48" fill="none" stroke="#b9a77c" stroke-opacity="0.24" stroke-width="3"/>
+
+  <!-- potted fern -->
+  <g filter="url(#shadow)">
+    <path d="M250 640 L330 640 L316 740 Q290 756 264 740 Z" fill="#b46c4b"/>
+    <rect x="244" y="626" width="92" height="20" rx="8" fill="#c97c55"/>
+    <g fill="#5f8f5b" opacity="0.95">
+      <ellipse cx="286" cy="560" rx="20" ry="56" transform="rotate(-18 286 560)"/>
+      <ellipse cx="252" cy="584" rx="18" ry="50" transform="rotate(-42 252 584)"/>
+      <ellipse cx="322" cy="582" rx="18" ry="50" transform="rotate(34 322 582)"/>
+      <ellipse cx="274" cy="610" rx="16" ry="44" transform="rotate(-28 274 610)"/>
+      <ellipse cx="310" cy="612" rx="16" ry="44" transform="rotate(24 310 612)"/>
+    </g>
+    <g fill="#83ad6c" opacity="0.85">
+      <ellipse cx="292" cy="548" rx="12" ry="38" transform="rotate(-10 292 548)"/>
+      <ellipse cx="264" cy="590" rx="11" ry="34" transform="rotate(-36 264 590)"/>
+    </g>
+  </g>
+
+  <!-- stacked books -->
+  <g filter="url(#shadow)">
+    <rect x="90" y="700" width="220" height="34" rx="8" fill="#7f9f86"/>
+    <rect x="104" y="666" width="200" height="34" rx="8" fill="#d9a05f"/>
+    <rect x="92" y="632" width="216" height="34" rx="8" fill="#9d7fae"/>
+    <g stroke="#fff6e2" stroke-opacity="0.45" stroke-width="4">
+      <path d="M110 717 H290"/>
+      <path d="M122 683 H286"/>
+      <path d="M110 649 H290"/>
+    </g>
+  </g>
+
+  <!-- teacup and steam -->
+  <g filter="url(#shadow)">
+    <ellipse cx="1130" cy="676" rx="96" ry="22" fill="#eadfc6"/>
+    <path d="M1076 596 Q1130 582 1184 596 L1168 662 Q1130 676 1092 662 Z" fill="#f6efdd"/>
+    <path d="M1184 610 Q1230 606 1226 638 Q1222 660 1172 654" fill="none" stroke="#f6efdd" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="1130" cy="598" rx="54" ry="13" fill="#c88d5a" opacity="0.85"/>
+  </g>
+  <g stroke="#fff8e6" stroke-opacity="0.65" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M1108 574 Q1092 548 1110 522 Q1126 498 1112 476"/>
+    <path d="M1134 570 Q1118 544 1136 518 Q1152 494 1138 470"/>
+    <path d="M1160 576 Q1146 552 1162 528 Q1176 508 1164 488"/>
+  </g>
+
+  <!-- sleepy cat -->
+  <g filter="url(#shadow)">
+    <ellipse cx="1370" cy="718" rx="126" ry="66" fill="#e6a25c"/>
+    <path d="M1260 700 Q1206 680 1228 634 Q1242 606 1270 620" fill="none" stroke="#e6a25c" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="1418" cy="682" r="60" fill="#f0b475"/>
+    <path d="M1376 642 L1388 600 L1414 636 Z" fill="#f0b475"/>
+    <path d="M1428 636 L1450 602 L1458 650 Z" fill="#f0b475"/>
+    <g stroke="#7a4a2c" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M1398 682 Q1410 694 1422 682"/>
+      <path d="M1440 680 Q1450 690 1460 680"/>
+      <path d="M1424 706 Q1434 714 1444 706"/>
+    </g>
+    <circle cx="1470" cy="702" r="7" fill="#d98b7e"/>
+  </g>
+
+  <!-- small wildflowers -->
+  <g>
+    <rect x="430" y="620" width="54" height="70" rx="14" fill="#c9a06d"/>
+    <g stroke="#6f9464" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M457 620 Q440 560 420 530"/>
+      <path d="M457 620 Q460 556 476 522"/>
+      <path d="M457 620 Q482 570 504 548"/>
+    </g>
+    <g fill="#f3d07a">
+      <circle cx="418" cy="526" r="13"/>
+      <circle cx="478" cy="518" r="13"/>
+      <circle cx="506" cy="544" r="13"/>
+    </g>
+    <g fill="#e8a0a0">
+      <circle cx="418" cy="526" r="5"/>
+      <circle cx="478" cy="518" r="5"/>
+      <circle cx="506" cy="544" r="5"/>
+    </g>
+  </g>
+
+  <!-- soft floating specks -->
+  <g fill="#fff6d0" opacity="0.55">
+    <circle cx="730" cy="130" r="7"/>
+    <circle cx="860" cy="210" r="5"/>
+    <circle cx="980" cy="120" r="9"/>
+    <circle cx="1260" cy="210" r="6"/>
+    <circle cx="1460" cy="150" r="8"/>
+    <circle cx="690" cy="330" r="4"/>
+    <circle cx="1320" cy="400" r="5"/>
+  </g>
+
+  <!-- fine paper grain over the whole scene -->
+  <rect width="1600" height="900" opacity="0.32" filter="url(#paper)" pointer-events="none"/>
+</svg>
