@@ -2,7 +2,7 @@
 <html lang="en" data-theme="classic" data-seconds="on" data-date="on">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" id="theme-color" content="#0b1019">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -795,6 +795,15 @@
       html[data-seconds="off"] .clock { --main-dh: min(62vh, 38vw, 600px); }
       html[data-date="off"] .clock { --main-dh: min(56vh, 33vw, 560px); }
       html[data-date="off"][data-seconds="off"] .clock { --main-dh: min(68vh, 44vw, 660px); }
+      /* Full screen already frees up the browser chrome, so an HH:MM-only
+         clock does not need to fill the whole display. Keep some breathing
+         room around the case instead of scaling the cards to the old cap. */
+      html:fullscreen[data-date="off"][data-seconds="off"] .clock {
+        --main-dh: min(54vh, 34vw, 540px);
+      }
+      html:-webkit-full-screen[data-date="off"][data-seconds="off"] .clock {
+        --main-dh: min(54vh, 34vw, 540px);
+      }
       .clock-case { padding: clamp(14px, 1.6vw, 28px) clamp(16px, 1.8vw, 32px); }
       .date { font-size: clamp(13px, 1.1vw, 20px); }
       html[data-theme="forest-glade"] { --stage-x: -3%; --stage-y: 1%; }
