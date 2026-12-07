@@ -253,6 +253,62 @@
       --stage-x: -2%;
       --stage-y: 0%;
     }
+    /* Simple table digital watch: strictly black and white, no scene. */
+    html[data-theme="digital"] {
+      --bg: #000000;
+      --case: #000000;
+      --case-edge: #ffffff;
+      --case-shadow: rgba(0, 0, 0, 1);
+      --panel: #000000;
+      --line: #ffffff;
+      --text: #ffffff;
+      --muted: #ffffff;
+      --card-top: #ffffff;
+      --card-bottom: #ffffff;
+      --ink: #000000;
+      --seam: #000000;
+      --accent: #ffffff;
+      --shelf-shadow: 0 0 0 0 transparent;
+      --stage-x: 0%;
+      --stage-y: 0%;
+    }
+    html[data-theme="digital"] .clock-case {
+      border-width: 2px;
+      border-color: #ffffff;
+      background: #000000;
+      box-shadow: none;
+    }
+    html[data-theme="digital"] .clock-case::before { border-color: #ffffff; }
+    html[data-theme="digital"] .date {
+      background: #000000;
+      border-color: #ffffff;
+      color: #ffffff;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: none;
+    }
+    html[data-theme="digital"] .date strong { color: #ffffff; }
+    html[data-theme="digital"] .sep i {
+      background: #ffffff;
+      box-shadow: none;
+      opacity: 1;
+    }
+    html[data-theme="digital"] .digit {
+      box-shadow: 0 0 0 1px #000000;
+    }
+    html[data-theme="digital"] .half span { text-shadow: none; }
+    html[data-theme="digital"] .digit::after {
+      background: #000000;
+      box-shadow: none;
+    }
+    html[data-theme="digital"] .menu-btn,
+    html[data-theme="digital"] .pill,
+    html[data-theme="digital"] .settings {
+      background: #000000;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    html[data-theme="digital"] .period { color: #ffffff; }
     html[data-theme="forest-glade"] body,
     html[data-theme="mountain-hut"] body,
     html[data-theme="rainy-cafe"] body,
@@ -685,6 +741,20 @@
     }
     .date strong { color: var(--text); font-weight: 600; }
 
+    .period {
+      position: absolute;
+      right: clamp(10px, 1.8vw, 18px);
+      bottom: clamp(8px, 1.4vw, 14px);
+      margin: 0;
+      font-size: clamp(10px, 1.8vw, 18px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .period[hidden] { display: none !important; }
+
     .pill {
       appearance: none;
       border: 1px solid var(--line);
@@ -864,6 +934,7 @@
   <div class="clock-stage">
     <div class="clock-case">
       <main class="clock" id="clock" role="timer" aria-label="Current time"></main>
+      <p class="period" id="period" aria-hidden="true" hidden></p>
     </div>
     <p class="date" id="date"></p>
   </div>
@@ -900,6 +971,7 @@
         <button type="button" class="pill" data-theme="wood"><span class="swatch" style="--swatch:#d9c09b" aria-hidden="true"></span>Wood</button>
         <button type="button" class="pill" data-theme="metal"><span class="swatch" style="--swatch:#cbd3da" aria-hidden="true"></span>Steel</button>
         <button type="button" class="pill" data-theme="ink"><span class="swatch" style="--swatch:#2a313a" aria-hidden="true"></span>Ink</button>
+        <button type="button" class="pill" data-theme="digital"><span class="swatch" style="--swatch:#ffffff; box-shadow: inset 0 0 0 1px #000" aria-hidden="true"></span>Digital</button>
         <button type="button" class="pill ghibli-theme" data-theme="totoro"><span class="swatch" style="--swatch:#8fd07a" aria-hidden="true"></span>Totoro</button>
         <button type="button" class="pill ghibli-theme" data-theme="spirited"><span class="swatch" style="--swatch:#ffb85c" aria-hidden="true"></span>Spirited</button>
         <button type="button" class="pill ghibli-theme" data-theme="howl"><span class="swatch" style="--swatch:#7fd1e8" aria-hidden="true"></span>Howl</button>
@@ -928,7 +1000,7 @@
 
       var STORAGE_KEY = 'flipclock.settings';
       var themes = [
-        'classic', 'wood', 'metal', 'ink',
+        'classic', 'wood', 'metal', 'ink', 'digital',
         'totoro', 'spirited', 'howl', 'sunlit-table',
         'forest-glade', 'mountain-hut', 'rainy-cafe', 'river-pier', 'starlit-balcony'
       ];
@@ -937,6 +1009,7 @@
         wood: '#2a1c14',
         metal: '#14191f',
         ink: '#eef1f4',
+        digital: '#000000',
         totoro: '#101d18',
         spirited: '#1a1226',
         howl: '#12283a',
@@ -967,12 +1040,13 @@
 
       var clock = document.getElementById('clock');
       var dateLine = document.getElementById('date');
+      var periodLine = document.getElementById('period');
       var settings = document.getElementById('settings');
       var scrim = document.getElementById('scrim');
       var settingsOpen = document.getElementById('settings-open');
       var settingsClose = document.getElementById('settings-close');
       var hourOptions = document.querySelectorAll('[data-hour]');
-      var themeOptions = document.querySelectorAll('[data-theme]');
+      var themeOptions = settings.querySelectorAll('button[data-theme]');
       var themeColor = document.getElementById('theme-color');
       var secBtn = document.getElementById('seconds');
       var dateBtn = document.getElementById('date-toggle');
@@ -1049,8 +1123,10 @@
       }
 
       function render(now, animate) {
-        var hours = now.getHours();
-        if (state.hour12) hours = hours % 12 || 12;
+        var rawHours = now.getHours();
+        var hours = rawHours;
+        var period = rawHours >= 12 ? 'PM' : 'AM';
+        if (state.hour12) hours = rawHours % 12 || 12;
         var pad = function (n) { return (n < 10 ? '0' : '') + n; };
         var values = [pad(hours), pad(now.getMinutes()), pad(now.getSeconds())];
         var index = 0;
@@ -1059,6 +1135,8 @@
             setDigit(digits[index++], values[g].charAt(d), animate);
           }
         }
+        periodLine.textContent = state.hour12 ? period : '';
+        periodLine.hidden = !state.hour12;
         var label = now.toLocaleDateString(undefined, {
           weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
         });
@@ -1069,7 +1147,10 @@
           dateLine.textContent = '';
           dateLine.appendChild(strong);
         }
-        clock.setAttribute('aria-label', 'Current time ' + values.join(':'));
+        var aria = 'Current time ' + values[0] + ':' + values[1];
+        if (state.seconds) aria += ':' + values[2];
+        if (state.hour12) aria += ' ' + period;
+        clock.setAttribute('aria-label', aria);
       }
 
       function tick() {
