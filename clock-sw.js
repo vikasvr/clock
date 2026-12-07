@@ -8,7 +8,7 @@
  * Paths are relative to this script, so the same files work at a domain root
  * (https://clock.example/) or under a subdirectory (GitHub Pages project URL).
  */
-var CACHE = 'flip-clock-v9';
+var CACHE = 'flip-clock-v10';
 var FILES = [
   './',
   './index.html',

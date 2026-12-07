@@ -24,15 +24,17 @@ four icons are the only other files.
   hour, seconds, date, theme and wake lock. Nothing is written to a server.
 - **Every screen size.** Cards scale from a 320px phone up to large desktop
   displays. Hidden date/seconds let the HH:MM cards grow into the free space.
-- **Ghibli-inspired themes** on every screen. Three colour palettes (Totoro,
-  Spirited, Howl) plus six hand-drawn SVG scenes: **Sunlit Table**, **Forest
-  Glade** (mossy stone pedestal), **Mountain Hut** (porch crate), **Rainy Café**
-  (iron rack above a mug), **River Pier** (wooden boards over the water) and
-  **Starlit Balcony** (wrought-iron rail). Each scene shifts the clock slightly
-  and gives it a matching shelf or halo, so it feels placed in the illustration
-  rather than floating over it. Soft CSS-only motion — drifting dust, fireflies,
-  steam, rain, lanterns and twinkling stars — brings each scene to life and
-  stops under reduced-motion settings.
+- **Themes for every screen.** Classic flip-clock styles (Classic, Wood, Steel,
+  Ink) plus **Digital**, a plain black-and-white table digital watch look with
+  high-contrast digits and no scene background. Ghibli-inspired colour palettes
+  (Totoro, Spirited, Howl) and six hand-drawn SVG scenes are also available:
+  **Sunlit Table**, **Forest Glade** (mossy stone pedestal), **Mountain Hut**
+  (porch crate), **Rainy Café** (iron rack above a mug), **River Pier** (wooden
+  boards over the water) and **Starlit Balcony** (wrought-iron rail). Each scene
+  shifts the clock slightly and gives it a matching shelf or halo, so it feels
+  placed in the illustration rather than floating over it. Soft CSS-only motion
+  — drifting dust, fireflies, steam, rain, lanterns and twinkling stars —
+  brings each scene to life and stops under reduced-motion settings.
   Fan-made artwork and palettes only — no official Studio Ghibli art or characters.
 
 ## Run locally
