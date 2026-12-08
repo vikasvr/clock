@@ -253,6 +253,39 @@
       --stage-x: -2%;
       --stage-y: 0%;
     }
+    /* Japan collection: dusk sky, torii gate and cherry blossoms. */
+    html[data-theme="sakura-dusk"] {
+      --bg: #1d1730;
+      --case: #3a2740;
+      --case-edge: #8c5f79;
+      --case-shadow: rgba(8, 4, 14, 0.60);
+      --panel: rgba(255, 220, 230, 0.08);
+      --line: rgba(255, 220, 230, 0.16);
+      --text: #ffeef4;
+      --muted: #d8b6c6;
+      --card-top: #f8ebf0;
+      --card-bottom: #ddc7d0;
+      --ink: #331f2b;
+      --seam: rgba(42, 23, 36, 0.55);
+      --accent: #f0a6b8;
+      --veil: rgba(20, 12, 28, 0.30);
+      --scene: url('./sakura-dusk.svg');
+      --scene-pos: center 46%;
+      --shelf-shadow: 0 9px 0 -3px rgba(150, 95, 115, 0.90), 0 16px 26px -12px rgba(8, 4, 14, 0.60);
+      --stage-x: -1%;
+      --stage-y: 1%;
+    }
+    html[data-theme="sakura-dusk"] .clock-case {
+      border-color: color-mix(in srgb, var(--case-edge) 62%, #f0a6b8 38%);
+    }
+    html[data-theme="sakura-dusk"] .date {
+      background: rgba(45, 30, 48, 0.72);
+      border-color: rgba(255, 220, 230, 0.24);
+      color: #f3dbe4;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif", Georgia, serif;
+      letter-spacing: 0.06em;
+    }
+    html[data-theme="sakura-dusk"] .date strong { color: #fff2f6; }
     /* Simple table digital watch: strictly black and white, no scene. */
     html[data-theme="digital"] {
       --bg: #000000;
@@ -313,7 +346,8 @@
     html[data-theme="mountain-hut"] body,
     html[data-theme="rainy-cafe"] body,
     html[data-theme="river-pier"] body,
-    html[data-theme="starlit-balcony"] body {
+    html[data-theme="starlit-balcony"] body,
+    html[data-theme="sakura-dusk"] body {
       background-color: var(--bg);
       background-image: linear-gradient(var(--veil), var(--veil)), var(--scene);
       background-size: cover;
@@ -342,14 +376,16 @@
     html[data-theme="mountain-hut"] .scene-motion,
     html[data-theme="rainy-cafe"] .scene-motion,
     html[data-theme="river-pier"] .scene-motion,
-    html[data-theme="starlit-balcony"] .scene-motion { display: block; }
+    html[data-theme="starlit-balcony"] .scene-motion,
+    html[data-theme="sakura-dusk"] .scene-motion { display: block; }
 
     html[data-theme="sunlit-table"] .dust,
     html[data-theme="forest-glade"] .fireflies,
     html[data-theme="mountain-hut"] .steam,
     html[data-theme="rainy-cafe"] .rain,
     html[data-theme="river-pier"] .lanterns,
-    html[data-theme="starlit-balcony"] .stars { display: block; }
+    html[data-theme="starlit-balcony"] .stars,
+    html[data-theme="sakura-dusk"] .petals { display: block; }
 
     .dust {
       background-image:
@@ -412,6 +448,17 @@
       animation: star-twinkle 6s ease-in-out infinite alternate;
     }
 
+    .petals {
+      background-image:
+        radial-gradient(ellipse 7px 4px at 50% 50%, rgba(255, 196, 214, 0.90), transparent 72%),
+        radial-gradient(ellipse 5px 3px at 50% 50%, rgba(255, 226, 236, 0.82), transparent 72%),
+        radial-gradient(ellipse 6px 3px at 50% 50%, rgba(240, 166, 184, 0.78), transparent 72%);
+      background-size: 232px 196px, 178px 154px, 286px 232px;
+      background-position: 8% -30%, 52% -10%, 84% -40%;
+      opacity: 0.78;
+      animation: petal-fall 19s linear infinite;
+    }
+
     @keyframes mote-drift {
       from { transform: translate3d(-1.5%, 3%, 0); opacity: 0.45; }
       to { transform: translate3d(2.5%, -4%, 0); opacity: 0.9; }
@@ -434,6 +481,10 @@
     @keyframes star-twinkle {
       from { transform: translate3d(0, 2%, 0); opacity: 0.45; }
       to { transform: translate3d(1%, -2%, 0); opacity: 0.9; }
+    }
+    @keyframes petal-fall {
+      from { background-position: 8% -30%, 52% -10%, 84% -40%; }
+      to { background-position: 20% 150%, 44% 170%, 92% 140%; }
     }
 
     * { box-sizing: border-box; }
@@ -846,7 +897,7 @@
     .settings-actions .pill { flex: 1 1 auto; text-align: center; }
 
     /* Scene themes stay available on phones too; the panel scrolls if needed. */
-    .ghibli-theme { display: inline-flex; }
+    .ghibli-theme, .scene-theme { display: inline-flex; }
     @media (min-width: 900px) {
       .settings { width: 420px; }
     }
@@ -920,6 +971,7 @@
     <span class="rain"></span>
     <span class="lanterns"></span>
     <span class="stars"></span>
+    <span class="petals"></span>
   </div>
 
   <div class="topbar">
@@ -981,6 +1033,7 @@
         <button type="button" class="pill ghibli-theme" data-theme="rainy-cafe"><span class="swatch" style="--swatch:#f0b66a" aria-hidden="true"></span>Rainy Café</button>
         <button type="button" class="pill ghibli-theme" data-theme="river-pier"><span class="swatch" style="--swatch:#f0b39a" aria-hidden="true"></span>River Pier</button>
         <button type="button" class="pill ghibli-theme" data-theme="starlit-balcony"><span class="swatch" style="--swatch:#f2c96a" aria-hidden="true"></span>Starlit Balcony</button>
+        <button type="button" class="pill scene-theme" data-theme="sakura-dusk"><span class="swatch" style="--swatch:#f0a6b8" aria-hidden="true"></span>Sakura Dusk</button>
       </span>
     </div>
     <div class="setting">
@@ -1002,7 +1055,8 @@
       var themes = [
         'classic', 'wood', 'metal', 'ink', 'digital',
         'totoro', 'spirited', 'howl', 'sunlit-table',
-        'forest-glade', 'mountain-hut', 'rainy-cafe', 'river-pier', 'starlit-balcony'
+        'forest-glade', 'mountain-hut', 'rainy-cafe', 'river-pier', 'starlit-balcony',
+        'sakura-dusk'
       ];
       var themeColors = {
         classic: '#0b1019',
@@ -1018,7 +1072,8 @@
         'mountain-hut': '#202b34',
         'rainy-cafe': '#241d1a',
         'river-pier': '#17363a',
-        'starlit-balcony': '#141f2c'
+        'starlit-balcony': '#141f2c',
+        'sakura-dusk': '#1d1730'
       };
       var defaults = { hour12: false, seconds: true, date: true, theme: 'classic', wakeLock: true };
       var state = defaults;
