@@ -8,7 +8,7 @@
  * Paths are relative to this script, so the same files work at a domain root
  * (https://clock.example/) or under a subdirectory (GitHub Pages project URL).
  */
-var CACHE = 'flip-clock-v11';
+var CACHE = 'flip-clock-v12';
 var FILES = [
   './',
   './index.html',
@@ -23,7 +23,8 @@ var FILES = [
   './rainy-cafe.svg',
   './river-pier.svg',
   './starlit-balcony.svg',
-  './sakura-dusk.svg'
+  './sakura-dusk.svg',
+  './retro-racer.svg'
 ];
 
 var BASE_PATH = new URL('./', self.location).pathname;
