@@ -278,6 +278,10 @@
     html[data-theme="sakura-dusk"] .clock-case {
       border-color: color-mix(in srgb, var(--case-edge) 62%, #f0a6b8 38%);
     }
+    html[data-theme="retro-racer"] .clock-case {
+      outline: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+      outline-offset: 3px;
+    }
     html[data-theme="sakura-dusk"] .date {
       background: rgba(45, 30, 48, 0.72);
       border-color: rgba(255, 220, 230, 0.24);
@@ -286,6 +290,37 @@
       letter-spacing: 0.06em;
     }
     html[data-theme="sakura-dusk"] .date strong { color: #fff2f6; }
+    /* Cars collection: a retro sunset highway, clock resting on the dashboard. */
+    html[data-theme="retro-racer"] {
+      --bg: #1a1a2a;
+      --case: #3b3440;
+      --case-edge: #8a7a7a;
+      --case-shadow: rgba(10, 6, 14, 0.62);
+      --panel: rgba(255, 232, 210, 0.08);
+      --line: rgba(255, 232, 210, 0.16);
+      --text: #f7eee6;
+      --muted: #c9b8b0;
+      --card-top: #f3e8da;
+      --card-bottom: #d7c5b4;
+      --ink: #2b2328;
+      --seam: rgba(35, 24, 28, 0.58);
+      --accent: #ffb06a;
+      --veil: rgba(18, 12, 20, 0.26);
+      --scene: url('./retro-racer.svg');
+      --scene-pos: center 52%;
+      --shelf-shadow: 0 10px 0 -3px rgba(110, 90, 96, 0.92), 0 16px 26px -12px rgba(10, 6, 14, 0.60);
+      --stage-x: 0%;
+      --stage-y: 2%;
+    }
+    html[data-theme="retro-racer"] .clock-case {
+      border-color: color-mix(in srgb, var(--case-edge) 68%, #ffb06a 32%);
+    }
+    html[data-theme="retro-racer"] .date {
+      background: rgba(52, 42, 50, 0.72);
+      border-color: rgba(255, 220, 190, 0.22);
+      color: #eadad0;
+    }
+    html[data-theme="retro-racer"] .date strong { color: #fff4ea; }
     /* Simple table digital watch: strictly black and white, no scene. */
     html[data-theme="digital"] {
       --bg: #000000;
@@ -347,7 +382,8 @@
     html[data-theme="rainy-cafe"] body,
     html[data-theme="river-pier"] body,
     html[data-theme="starlit-balcony"] body,
-    html[data-theme="sakura-dusk"] body {
+    html[data-theme="sakura-dusk"] body,
+    html[data-theme="retro-racer"] body {
       background-color: var(--bg);
       background-image: linear-gradient(var(--veil), var(--veil)), var(--scene);
       background-size: cover;
@@ -377,7 +413,8 @@
     html[data-theme="rainy-cafe"] .scene-motion,
     html[data-theme="river-pier"] .scene-motion,
     html[data-theme="starlit-balcony"] .scene-motion,
-    html[data-theme="sakura-dusk"] .scene-motion { display: block; }
+    html[data-theme="sakura-dusk"] .scene-motion,
+    html[data-theme="retro-racer"] .scene-motion { display: block; }
 
     html[data-theme="sunlit-table"] .dust,
     html[data-theme="forest-glade"] .fireflies,
@@ -385,7 +422,8 @@
     html[data-theme="rainy-cafe"] .rain,
     html[data-theme="river-pier"] .lanterns,
     html[data-theme="starlit-balcony"] .stars,
-    html[data-theme="sakura-dusk"] .petals { display: block; }
+    html[data-theme="sakura-dusk"] .petals,
+    html[data-theme="retro-racer"] .speedlines { display: block; }
 
     .dust {
       background-image:
@@ -459,6 +497,16 @@
       animation: petal-fall 19s linear infinite;
     }
 
+    .speedlines {
+      background-image: repeating-linear-gradient(100deg,
+        transparent 0 120px,
+        rgba(255, 214, 170, 0.10) 121px 123px,
+        transparent 124px 220px);
+      background-size: 520px 320px;
+      opacity: 0.55;
+      animation: road-rush 1.8s linear infinite;
+    }
+
     @keyframes mote-drift {
       from { transform: translate3d(-1.5%, 3%, 0); opacity: 0.45; }
       to { transform: translate3d(2.5%, -4%, 0); opacity: 0.9; }
@@ -485,6 +533,10 @@
     @keyframes petal-fall {
       from { background-position: 8% -30%, 52% -10%, 84% -40%; }
       to { background-position: 20% 150%, 44% 170%, 92% 140%; }
+    }
+    @keyframes road-rush {
+      from { background-position: 0 0; }
+      to { background-position: -520px 120px; }
     }
 
     * { box-sizing: border-box; }
@@ -972,6 +1024,7 @@
     <span class="lanterns"></span>
     <span class="stars"></span>
     <span class="petals"></span>
+    <span class="speedlines"></span>
   </div>
 
   <div class="topbar">
@@ -1034,6 +1087,7 @@
         <button type="button" class="pill ghibli-theme" data-theme="river-pier"><span class="swatch" style="--swatch:#f0b39a" aria-hidden="true"></span>River Pier</button>
         <button type="button" class="pill ghibli-theme" data-theme="starlit-balcony"><span class="swatch" style="--swatch:#f2c96a" aria-hidden="true"></span>Starlit Balcony</button>
         <button type="button" class="pill scene-theme" data-theme="sakura-dusk"><span class="swatch" style="--swatch:#f0a6b8" aria-hidden="true"></span>Sakura Dusk</button>
+        <button type="button" class="pill scene-theme" data-theme="retro-racer"><span class="swatch" style="--swatch:#ffb06a" aria-hidden="true"></span>Retro Racer</button>
       </span>
     </div>
     <div class="setting">
@@ -1056,7 +1110,7 @@
         'classic', 'wood', 'metal', 'ink', 'digital',
         'totoro', 'spirited', 'howl', 'sunlit-table',
         'forest-glade', 'mountain-hut', 'rainy-cafe', 'river-pier', 'starlit-balcony',
-        'sakura-dusk'
+        'sakura-dusk', 'retro-racer'
       ];
       var themeColors = {
         classic: '#0b1019',
@@ -1073,7 +1127,8 @@
         'rainy-cafe': '#241d1a',
         'river-pier': '#17363a',
         'starlit-balcony': '#141f2c',
-        'sakura-dusk': '#1d1730'
+        'sakura-dusk': '#1d1730',
+        'retro-racer': '#1a1a2a'
       };
       var defaults = { hour12: false, seconds: true, date: true, theme: 'classic', wakeLock: true };
       var state = defaults;

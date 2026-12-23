@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2340"/>
+      <stop offset="0.35" stop-color="#5a3a5c"/>
+      <stop offset="0.62" stop-color="#d06a52"/>
+      <stop offset="0.82" stop-color="#f2a45a"/>
+      <stop offset="1" stop-color="#f7d08a"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop offset="0" stop-color="#ffe8b0" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffb46a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff8a50" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3440"/>
+      <stop offset="1" stop-color="#1e1a24"/>
+    </linearGradient>
+    <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3f46"/>
+      <stop offset="1" stop-color="#2a232b"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#120c14" flood-opacity="0.42"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="21" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.07"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="800" cy="470" r="260" fill="url(#sun)" filter="url(#soft)"/>
+  <circle cx="800" cy="485" r="92" fill="#ffe6a8" opacity="0.9"/>
+
+  <!-- distant hills -->
+  <path d="M0 560 L120 470 L260 520 L430 430 L620 500 L800 420 L980 500 L1180 440 L1360 510 L1500 460 L1600 500 L1600 620 L0 620 Z" fill="#3a2d45" opacity="0.85"/>
+  <path d="M0 610 L180 540 L360 585 L560 520 L760 575 L960 525 L1140 580 L1360 540 L1600 585 L1600 660 L0 660 Z" fill="#2d2538" opacity="0.9"/>
+
+  <!-- roadside palms/silhouettes -->
+  <g fill="#1f1a26" opacity="0.95">
+    <path d="M120 660 L140 430 L160 660 Z"/>
+    <path d="M140 450 C90 430 60 450 30 470 C70 455 100 455 140 468 C110 485 95 510 90 540 C115 505 130 490 145 478 Z"/>
+    <path d="M140 450 C190 425 230 435 260 450 C220 445 185 452 145 468 C175 485 195 505 210 535 C185 505 165 490 145 478 Z"/>
+    <path d="M1460 660 L1478 450 L1496 660 Z"/>
+    <path d="M1478 468 C1430 448 1395 465 1365 485 C1405 472 1440 472 1476 486 C1448 502 1432 528 1428 555 C1452 522 1466 506 1480 494 Z"/>
+    <path d="M1478 468 C1525 445 1560 455 1590 472 C1552 464 1518 472 1482 486 C1512 504 1532 526 1545 555 C1522 524 1504 506 1484 494 Z"/>
+  </g>
+
+  <!-- road -->
+  <path d="M-40 900 L620 620 L980 620 L1640 900 Z" fill="url(#road)"/>
+  <path d="M-20 900 L640 625 L960 625 L1620 900 Z" fill="none" stroke="#5a5462" stroke-width="6" opacity="0.7"/>
+  <!-- lane markings -->
+  <g fill="#f2cf7a" opacity="0.9">
+    <path d="M792 640 L808 640 L804 680 L796 680 Z"/>
+    <path d="M786 705 L814 705 L808 760 L792 760 Z"/>
+    <path d="M776 790 L824 790 L816 865 L784 865 Z"/>
+  </g>
+  <g fill="#d8d0d8" opacity="0.35">
+    <rect x="640" y="640" width="28" height="10" rx="2"/>
+    <rect x="932" y="640" width="28" height="10" rx="2"/>
+    <rect x="560" y="730" width="36" height="12" rx="2"/>
+    <rect x="1004" y="730" width="36" height="12" rx="2"/>
+    <rect x="450" y="840" width="46" height="14" rx="2"/>
+    <rect x="1104" y="840" width="46" height="14" rx="2"/>
+  </g>
+
+  <!-- dashboard / hood shelf where the clock sits -->
+  <g filter="url(#shadow)">
+    <path d="M180 900 L420 700 Q800 660 1180 700 L1420 900 Z" fill="url(#dash)"/>
+    <path d="M420 700 Q800 660 1180 700" fill="none" stroke="#7a6a72" stroke-width="4" opacity="0.7"/>
+    <!-- instrument glow -->
+    <ellipse cx="520" cy="800" rx="110" ry="50" fill="#ff8a5c" opacity="0.10" filter="url(#soft)"/>
+    <ellipse cx="1080" cy="800" rx="110" ry="50" fill="#7fd1e8" opacity="0.10" filter="url(#soft)"/>
+    <!-- gauge hints -->
+    <g stroke="#8a7d86" stroke-width="3" fill="none" opacity="0.65">
+      <circle cx="430" cy="820" r="46"/>
+      <circle cx="1170" cy="820" r="46"/>
+      <path d="M400 835 A40 40 0 0 1 460 835"/>
+      <path d="M1140 835 A40 40 0 0 1 1200 835"/>
+    </g>
+    <g stroke="#ffb06a" stroke-width="3" stroke-linecap="round" opacity="0.7">
+      <path d="M430 820 L448 802"/>
+      <path d="M1170 820 L1152 804"/>
+    </g>
+  </g>
+
+  <!-- subtle headlight beams in the distance -->
+  <path d="M700 585 L520 700 L700 700 Z" fill="#fff2c8" opacity="0.05"/>
+  <path d="M900 585 L900 700 L1080 700 Z" fill="#fff2c8" opacity="0.05"/>
+
+  <rect width="1600" height="900" fill="#7a4a58" opacity="0.05" filter="url(#grain)"/>
+</svg>

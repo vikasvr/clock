@@ -27,15 +27,16 @@ four icons are the only other files.
 - **Themes for every screen.** Classic flip-clock styles (Classic, Wood, Steel,
   Ink) plus **Digital**, a plain black-and-white table digital watch look with
   high-contrast digits and no scene background. Ghibli-inspired colour palettes
-  (Totoro, Spirited, Howl) and seven hand-drawn SVG scenes are also available:
+  (Totoro, Spirited, Howl) and hand-drawn SVG scenes are also available:
   **Sunlit Table**, **Forest Glade** (mossy stone pedestal), **Mountain Hut**
   (porch crate), **Rainy Café** (iron rack above a mug), **River Pier** (wooden
-  boards over the water), **Starlit Balcony** (wrought-iron rail) and
-  **Sakura Dusk** (a Japan-inspired torii gate and cherry blossoms at dusk).
+  boards over the water), **Starlit Balcony** (wrought-iron rail),
+  **Sakura Dusk** (a Japan-inspired torii gate and cherry blossoms at dusk) and
+  **Retro Racer** (a cars-inspired sunset highway dashboard).
   Each scene shifts the clock slightly and gives it a matching shelf or halo,
   so it feels placed in the illustration rather than floating over it. Soft
   CSS-only motion — drifting dust, fireflies, steam, rain, lanterns, twinkling
-  stars and falling petals — brings each scene to life and stops under
+  stars, falling petals and speed lines — brings each scene to life and stops under
   reduced-motion settings.
   Fan-made artwork and palettes only — no official Studio Ghibli art or characters.
 
@@ -71,6 +72,7 @@ rainy-cafe.svg
 river-pier.svg
 starlit-balcony.svg
 sakura-dusk.svg
+retro-racer.svg
 ```
 
 On GitHub Pages, keep the empty `.nojekyll` file so the folder is published
@@ -94,4 +96,5 @@ Whenever `index.html`, the manifest or an icon changes, bump `CACHE` in
 | `sunlit-table.svg` | Sunlit Table background illustration |
 | `forest-glade.svg`, `mountain-hut.svg`, `rainy-cafe.svg`, `river-pier.svg`, `starlit-balcony.svg` | Five more Ghibli-inspired scenes |
 | `sakura-dusk.svg` | Japan-inspired torii gate and cherry-blossom scene |
+| `retro-racer.svg` | Cars-inspired retro highway/dashboard scene |
 | `README.md` | This file |
